@@ -1,6 +1,6 @@
 // 输入处理模块
 
-import { MIN_CUT_LENGTH } from './config.js';
+import { MIN_CUT_LENGTH, CUSTOMER_QUEUE_WIDTH } from './config.js';
 import { distance } from './utils.js';
 
 /**
@@ -11,6 +11,7 @@ import { distance } from './utils.js';
 export function setupInput(canvas, game) {
   let isDragging = false;
   let startPos = null;
+  let startedInQueue = false;
 
   function getPos(e) {
     const rect = canvas.getBoundingClientRect();
@@ -31,12 +32,23 @@ export function setupInput(canvas, game) {
     };
   }
 
+  function isInQueueArea(pos) {
+    return pos.x <= CUSTOMER_QUEUE_WIDTH;
+  }
+
   function onStart(e) {
     if (!game.isRunning) return;
     e.preventDefault();
-    isDragging = true;
     startPos = getPos(e);
-    game.cutLinePreview = { start: startPos, end: startPos };
+    startedInQueue = isInQueueArea(startPos);
+
+    if (startedInQueue) {
+      isDragging = false;
+      game.cutLinePreview = null;
+    } else {
+      isDragging = true;
+      game.cutLinePreview = { start: startPos, end: startPos };
+    }
   }
 
   function onMove(e) {
@@ -47,12 +59,22 @@ export function setupInput(canvas, game) {
   }
 
   function onEnd(e) {
-    if (!isDragging || !game.isRunning) return;
+    if (!game.isRunning) return;
     e.preventDefault();
-    isDragging = false;
     const endPos = getPos(e);
 
-    // 最小切割线长度校验
+    if (startedInQueue) {
+      if (distance(startPos, endPos) < 10) {
+        game.selectCustomerByClick(endPos.x, endPos.y);
+      }
+      startedInQueue = false;
+      startPos = null;
+      return;
+    }
+
+    if (!isDragging) return;
+    isDragging = false;
+
     if (startPos && distance(startPos, endPos) >= MIN_CUT_LENGTH) {
       game.tryCut(startPos, endPos);
     }
@@ -61,7 +83,6 @@ export function setupInput(canvas, game) {
     startPos = null;
   }
 
-  // 鼠标事件
   canvas.addEventListener('mousedown', onStart);
   canvas.addEventListener('mousemove', onMove);
   canvas.addEventListener('mouseup', onEnd);
@@ -71,9 +92,9 @@ export function setupInput(canvas, game) {
       game.cutLinePreview = null;
       startPos = null;
     }
+    startedInQueue = false;
   });
 
-  // 触屏事件
   canvas.addEventListener('touchstart', onStart, { passive: false });
   canvas.addEventListener('touchmove', onMove, { passive: false });
   canvas.addEventListener('touchend', onEnd, { passive: false });

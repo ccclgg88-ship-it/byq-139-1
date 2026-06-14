@@ -50,3 +50,21 @@ export const SCORE_OK = 50;
 export const PARTICLE_COUNT = 20;
 export const SHAKE_DURATION = 300;             // ms
 export const SHAKE_INTENSITY = 6;
+
+// 顾客系统
+export const MAX_CUSTOMERS = 4;                // 最大同时排队人数
+export const CUSTOMER_PATIENCE_NORMAL = 25;    // 普通顾客耐心（秒）
+export const CUSTOMER_PATIENCE_URGENT = 12;    // 加急顾客耐心（秒）
+export const CUSTOMER_PATIENCE_VIP = 20;       // VIP 顾客耐心（秒）
+export const PATIENCE_DRAIN_URGENT = 2.0;      // 加急顾客耐心消耗倍率
+export const CUSTOMER_URGENT_CHANCE = 0.20;    // 加急顾客出现概率
+export const CUSTOMER_VIP_CHANCE = 0.10;       // VIP 顾客出现概率
+export const CUSTOMER_QUEUE_WIDTH = 220;       // 队列面板宽度
+export const CUSTOMER_CARD_HEIGHT = 95;        // 单个顾客卡片高度
+export const CUSTOMER_CARD_GAP = 8;            // 顾客卡片间距
+
+// VIP 奖励
+export const VIP_BONUS_SCORE = 200;            // VIP 成功额外加分
+export const VIP_BONUS_LIFE = 1;               // VIP 成功奖励生命
+export const URGENT_SCORE_MULTIPLIER = 2;      // 加急得分倍率
+export const VIP_TOLERANCE_DIVISOR = 2;        // VIP 容差缩小倍数

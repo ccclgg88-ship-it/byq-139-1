@@ -1,7 +1,7 @@
 // 判定逻辑模块
 
 import { pointInPolygon } from './geometry.js';
-import { TOLERANCE, SCORE_PERFECT, SCORE_GOOD, SCORE_OK } from './config.js';
+import { TOLERANCE, SCORE_PERFECT, SCORE_GOOD, SCORE_OK, VIP_TOLERANCE_DIVISOR } from './config.js';
 
 /**
  * 判定切割结果是否匹配订单
@@ -15,15 +15,17 @@ import { TOLERANCE, SCORE_PERFECT, SCORE_GOOD, SCORE_OK } from './config.js';
  * @param {Array<{x,y}>} polyB - 切割后的多边形B顶点
  * @param {Object} decorations - 装饰点集合 { type1: [{x,y},...], type2: [{x,y},...] }
  * @param {Object} order - 订单 { types, targetRatio }
- * @returns {{ success: boolean, accuracy: number, score: number, message: string }}
+ * @param {boolean} [isVIP=false] - 是否为 VIP 顾客（要求更严）
+ * @returns {{ success: boolean, accuracy: number, score: number, message: string, isPerfect: boolean }}
  */
-export function judgeCut(polyA, polyB, decorations, order) {
+export function judgeCut(polyA, polyB, decorations, order, isVIP = false) {
   const type1 = order.types[0];
   const type2 = order.types[1];
   const points1 = decorations[type1] || [];
   const points2 = decorations[type2] || [];
 
-  // 统计每块多边形中各类装饰点数量
+  const effectiveTolerance = isVIP ? TOLERANCE / VIP_TOLERANCE_DIVISOR : TOLERANCE;
+
   let countA1 = 0, countA2 = 0;
   let countB1 = 0, countB2 = 0;
 
@@ -36,24 +38,19 @@ export function judgeCut(polyA, polyB, decorations, order) {
     else if (pointInPolygon(p, polyB)) countB2++;
   }
 
-  // 尝试两种匹配方向：
-  // 方向1：polyA 对应 type1，polyB 对应 type2
-  // 方向2：polyA 对应 type2，polyB 对应 type1
-  // 用"纯度"来衡量：每块中目标类型占比越高越好
-
   const accuracy1 = calculateAccuracy(countA1, countA2, countB1, countB2, order.targetRatio);
   const accuracy2 = calculateAccuracy(countB1, countB2, countA1, countA2, order.targetRatio);
 
   const accuracy = Math.max(accuracy1, accuracy2);
 
-  if (accuracy >= 1 - TOLERANCE) {
-    return { success: true, accuracy, score: SCORE_PERFECT, message: '完美切割！' };
-  } else if (accuracy >= 1 - TOLERANCE * 3) {
-    return { success: true, accuracy, score: SCORE_GOOD, message: '不错！' };
-  } else if (accuracy >= 1 - TOLERANCE * 6) {
-    return { success: true, accuracy, score: SCORE_OK, message: '还行' };
+  if (accuracy >= 1 - effectiveTolerance) {
+    return { success: true, accuracy, score: SCORE_PERFECT, message: '完美切割！', isPerfect: true };
+  } else if (accuracy >= 1 - effectiveTolerance * 3) {
+    return { success: true, accuracy, score: SCORE_GOOD, message: '不错！', isPerfect: false };
+  } else if (accuracy >= 1 - effectiveTolerance * 6) {
+    return { success: true, accuracy, score: SCORE_OK, message: '还行', isPerfect: false };
   } else {
-    return { success: false, accuracy, score: 0, message: '切歪了！' };
+    return { success: false, accuracy, score: 0, message: '切歪了！', isPerfect: false };
   }
 }
 
