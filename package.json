@@ -1,0 +1,14 @@
+{
+  "name": "perfect-cut-game",
+  "version": "1.0.0",
+  "description": "完美分切 - Canvas 物理切割解谜游戏",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

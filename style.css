@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #1a0e08;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#gameCanvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 14, 8, 0.85);
+  z-index: 10;
+}
+
+.overlay-content {
+  text-align: center;
+  color: #fff5e6;
+  padding: 48px 64px;
+  border-radius: 16px;
+  background: rgba(60, 30, 15, 0.9);
+  border: 2px solid rgba(255, 200, 100, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+  color: #ffc864;
+  text-shadow: 0 2px 8px rgba(255, 200, 100, 0.4);
+}
+
+.overlay-content .subtitle {
+  font-size: 18px;
+  color: #c8a882;
+  margin-bottom: 24px;
+  letter-spacing: 4px;
+}
+
+.overlay-content .desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d4b896;
+  margin-bottom: 32px;
+}
+
+.overlay-content .final-score {
+  font-size: 28px;
+  color: #ffc864;
+  margin-bottom: 32px;
+}
+
+.btn {
+  padding: 14px 48px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(230, 126, 34, 0.3);
+}

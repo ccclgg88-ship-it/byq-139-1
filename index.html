@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>完美分切 - Perfect Cut</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔪</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-content">
+      <h1>完美分切</h1>
+      <p class="subtitle">Perfect Cut</p>
+      <p class="desc">画一条线，将食物精准切割<br>让装饰物比例匹配订单要求！</p>
+      <button id="startBtn" class="btn">开始游戏</button>
+    </div>
+  </div>
+
+  <div id="gameOverOverlay" class="overlay" style="display:none">
+    <div class="overlay-content">
+      <h1>游戏结束</h1>
+      <p class="final-score">最终得分：<span id="finalScore">0</span></p>
+      <button id="restartBtn" class="btn">再来一局</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
